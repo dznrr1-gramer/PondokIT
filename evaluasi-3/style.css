@@ -1,0 +1,495 @@
+/* ==========================================================
+   CSS VARIABLES & RESET
+   ========================================================== */
+:root {
+    --primary-color: #e50914;
+    --primary-hover: #b80710;
+    --bg-dark: #141414;
+    --bg-card: #1f1f1f;
+    --bg-alt: #181818;
+    --text-color: #ffffff;
+    --text-muted: #aaaaaa;
+    --border-color: #333333;
+    --font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    --transition-fast: 0.3s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden; /* Mencegah layar meluap ke kanan/kiri */
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-family);
+    background-color: var(--bg-dark);
+    color: var(--text-color);
+    line-height: 1.6;
+}
+
+/* ==========================================================
+   1. NAVBAR
+   ========================================================== */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 5%;
+    background-color: rgba(20, 20, 20, 0.95);
+    border-bottom: 1px solid var(--border-color);
+    z-index: 1000;
+}
+
+.logo {
+    font-size: 1.8rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: var(--primary-color);
+}
+
+.nav-links {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+.nav-item {
+    color: var(--text-color);
+    text-decoration: none;
+    font-size: 0.95rem;
+    transition: color var(--transition-fast);
+}
+
+.nav-item:hover, .nav-item.active {
+    color: var(--primary-color);
+}
+
+.btn-nav {
+    background-color: var(--primary-color);
+    padding: 8px 16px;
+    border-radius: 4px;
+    color: white !important;
+}
+
+.btn-nav:hover {
+    background-color: var(--primary-hover);
+}
+
+/* ==========================================================
+   2. MOVIE BANNER
+   ========================================================== */
+.hero-banner {
+    height: 80vh;
+    position: relative;
+    margin-top: 60px;
+    overflow: hidden;
+}
+
+.banner-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+.banner-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to right, rgba(0,0,0,0.9), rgba(0,0,0,0.2));
+    display: flex;
+    align-items: center;
+    padding: 0 5%;
+}
+
+.banner-content {
+    max-width: 600px;
+    z-index: 2;
+}
+
+.badge {
+    background-color: var(--primary-color);
+    padding: 4px 12px;
+    font-size: 0.8rem;
+    border-radius: 12px;
+    text-transform: uppercase;
+    font-weight: bold;
+}
+
+.banner-content h1 {
+    font-size: 3rem;
+    margin: 15px 0;
+}
+
+.banner-content p {
+    color: var(--text-muted);
+    margin-bottom: 25px;
+}
+
+.btn-primary {
+    display: inline-block;
+    background-color: var(--primary-color);
+    color: white;
+    padding: 12px 28px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: background-color var(--transition-fast);
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-hover);
+}
+
+/* Layout Komponen Umum */
+.section-container {
+    padding: 80px 5%;
+}
+
+.bg-alt {
+    background-color: var(--bg-alt);
+}
+
+.section-title {
+    font-size: 2rem;
+    margin-bottom: 30px;
+    text-align: center;
+    position: relative;
+}
+
+.section-title::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 3px;
+    background-color: var(--primary-color);
+    margin: 10px auto 0;
+}
+
+/* ==========================================================
+   3. NOW SHOWING
+   ========================================================== */
+.movie-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+}
+
+.movie-card {
+    background-color: var(--bg-card);
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+    transition: transform var(--transition-fast);
+}
+
+.movie-card:hover {
+    transform: translateY(-8px);
+}
+
+.card-media {
+    position: relative;
+}
+
+.card-media img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    display: block;
+}
+
+.rating {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background-color: rgba(0,0,0,0.8);
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: bold;
+}
+
+.card-details {
+    padding: 20px;
+}
+
+.card-details h3 {
+    font-size: 1.2rem;
+    margin-bottom: 8px;
+}
+
+.genre {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    margin-bottom: 15px;
+}
+
+.btn-secondary {
+    display: block;
+    text-align: center;
+    border: 1px solid var(--primary-color);
+    color: var(--text-color);
+    padding: 8px 0;
+    text-decoration: none;
+    border-radius: 4px;
+    transition: all var(--transition-fast);
+}
+
+.btn-secondary:hover {
+    background-color: var(--primary-color);
+}
+
+/* ==========================================================
+   4. SCHEDULE
+   ========================================================== */
+.table-responsive {
+    overflow-x: auto;
+}
+
+.schedule-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+    background-color: var(--bg-card);
+}
+
+.schedule-table th, 
+.schedule-table td {
+    padding: 15px 20px;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.schedule-table th {
+    background-color: #252525;
+    color: var(--primary-color);
+}
+
+.time-badge {
+    display: inline-block;
+    background-color: #333;
+    padding: 5px 12px;
+    margin-right: 8px;
+    margin-bottom: 5px;
+    border-radius: 4px;
+    font-size: 0.85rem;
+}
+
+.font-bold {
+    font-weight: bold;
+}
+
+/* ==========================================================
+   5. PRICE LIST
+   ========================================================== */
+.price-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+.price-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 30px;
+    text-align: center;
+    position: relative;
+}
+
+.price-card.featured {
+    border-color: var(--primary-color);
+}
+
+.pop-tag {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: var(--primary-color);
+    padding: 2px 12px;
+    font-size: 0.75rem;
+    border-radius: 10px;
+    font-weight: bold;
+}
+
+.price-card h3 {
+    font-size: 1.4rem;
+    margin-bottom: 15px;
+}
+
+.price {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: var(--primary-color);
+    margin-bottom: 20px;
+}
+
+.price-card ul {
+    list-style: none;
+}
+
+.price-card li {
+    color: var(--text-muted);
+    padding: 8px 0;
+    border-bottom: 1px solid #2a2a2a;
+}
+
+.price-card li:last-child {
+    border-bottom: none;
+}
+
+/* ==========================================================
+   6. BOOKING FORM
+   ========================================================== */
+.booking-form {
+    max-width: 600px;
+    margin: 0 auto;
+    background-color: var(--bg-card);
+    padding: 40px;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-row {
+    display: flex;
+    gap: 15px;
+}
+
+.form-row .form-group {
+    flex: 1;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+.form-input {
+    width: 100%;
+    padding: 12px;
+    background-color: #2b2b2b;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    color: white;
+    font-family: inherit;
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color var(--transition-fast);
+}
+
+.form-input:focus {
+    border-color: var(--primary-color);
+}
+
+.btn-submit {
+    width: 100%;
+    padding: 14px;
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color var(--transition-fast);
+}
+
+.btn-submit:hover {
+    background-color: var(--primary-hover);
+}
+
+/* ==========================================================
+   7. FOOTER
+   ========================================================== */
+.footer {
+    background-color: #0d0d0d;
+    text-align: center;
+    padding: 30px 5%;
+    border-top: 1px solid var(--border-color);
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+/* ==========================================================
+   RESPONSIVE DESIGN (Media Queries Fix)
+   ========================================================== */
+@media (max-width: 768px) {
+    /* Navbar Responsif */
+    .navbar {
+        width: 100%;
+        left: 0;
+        right: 0;
+        padding: 0.8rem 1rem;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .nav-links {
+        width: 100%;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px 12px;
+    }
+
+    .nav-item {
+        font-size: 0.8rem;
+        white-space: nowrap;
+    }
+
+    /* Paksa Grid Menjadi 1 Kolom di Layar Kecil agar tidak terpotong */
+    .movie-grid, 
+    .price-grid {
+        grid-template-columns: 1fr !important;
+    }
+
+    /* Hero Banner Responsif */
+    .hero-banner {
+        height: auto;
+        min-height: 50vh;
+        margin-top: 110px;
+        padding: 40px 0;
+    }
+
+    .banner-content h1 {
+        font-size: 1.6rem;
+    }
+
+    .section-container {
+        padding: 40px 1rem;
+    }
+
+    /* Form Booking Responsif */
+    .booking-form {
+        padding: 20px 15px;
+    }
+
+    .form-row {
+        flex-direction: column;
+        gap: 0;
+    }
+}

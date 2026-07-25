@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineStar Cinema - Evaluasi 3</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo">Cine<span>Star</span></div>
+        <nav class="nav-links">
+            <a href="#banner" class="nav-item active">Home</a>
+            <a href="#now-showing" class="nav-item">Now Showing</a>
+            <a href="#schedule" class="nav-item">Schedule</a>
+            <a href="#price-list" class="nav-item">Price List</a>
+            <a href="#booking" class="nav-item btn-nav">Book Now</a>
+        </nav>
+    </header>
+
+    <section id="banner" class="hero-banner">
+        <img class="banner-img" src="./assets/banner.png" alt="Movie Banner">
+        <div class="banner-overlay">
+            <div class="banner-content">
+                <span class="badge">Featured Movie</span>
+                <h1>Avatar: The Way of Water</h1>
+                <p>Jelajahi keindahan dan keajaiban samudra Pandora dalam petualangan visual yang luar biasa.</p>
+                <a href="#booking" class="btn-primary">Pesan Tiket Sekarang</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="now-showing" class="section-container">
+        <h2 class="section-title">Sedang Tayang</h2>
+        <div class="movie-grid">
+            <div class="movie-card">
+                <div class="card-media">
+                    <img src="./assets/avatar-2.png" alt="Avatar 2">
+                    <span class="rating">PG-13</span>
+                </div>
+                <div class="card-details">
+                    <h3>Avatar: The Way of Water</h3>
+                    <p class="genre">Action, Sci-Fi | 192 Min</p>
+                    <a href="#booking" class="btn-secondary">Pilih Film</a>
+                </div>
+            </div>
+
+            <div class="movie-card">
+                <div class="card-media">
+                    <img src="./assets/oppenheimer.png" alt="Oppenheimer">
+                    <span class="rating">R 17+</span>
+                </div>
+                <div class="card-details">
+                    <h3>Oppenheimer</h3>
+                    <p class="genre">Biography, Drama | 180 Min</p>
+                    <a href="#booking" class="btn-secondary">Pilih Film</a>
+                </div>
+            </div>
+
+            <div class="movie-card">
+                <div class="card-media">
+                    <img src="./assets/spiderman.jpe" alt="Spider-Man">
+                    <span class="rating">SU</span>
+                </div>
+                <div class="card-details">
+                    <h3>Spider-Man: Across the Spider-Verse</h3>
+                    <p class="genre">Animation, Action | 140 Min</p>
+                    <a href="#booking" class="btn-secondary">Pilih Film</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="schedule" class="section-container bg-alt">
+        <h2 class="section-title">Jadwal Tayang Hari Ini</h2>
+        <div class="table-responsive">
+            <table class="schedule-table">
+                <thead>
+                    <tr>
+                        <th>Judul Film</th>
+                        <th>Studio</th>
+                        <th>Jam Tayang</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="font-bold">Avatar: The Way of Water</td>
+                        <td>Studio 1 (3D)</td>
+                        <td>
+                            <span class="time-badge">12:30</span>
+                            <span class="time-badge">16:15</span>
+                            <span class="time-badge">20:00</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="font-bold">Oppenheimer</td>
+                        <td>Studio 2 (IMAX)</td>
+                        <td>
+                            <span class="time-badge">13:00</span>
+                            <span class="time-badge">17:00</span>
+                            <span class="time-badge">20:30</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="font-bold">Spider-Man: Across the Spider-Verse</td>
+                        <td>Studio 3 (Regular)</td>
+                        <td>
+                            <span class="time-badge">11:00</span>
+                            <span class="time-badge">14:00</span>
+                            <span class="time-badge">18:30</span>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section id="price-list" class="section-container">
+        <h2 class="section-title">Daftar Harga Tiket</h2>
+        <div class="price-grid">
+            <div class="price-card">
+                <h3>Regular 2D</h3>
+                <div class="price">Rp 45.000</div>
+                <ul>
+                    <li>Senin - Kamis</li>
+                    <li>Audio Dolby Digital</li>
+                    <li>Kursi Standar</li>
+                </ul>
+            </div>
+            <div class="price-card featured">
+                <span class="pop-tag">Populer</span>
+                <h3>IMAX 3D</h3>
+                <div class="price">Rp 75.000</div>
+                <ul>
+                    <li>Setiap Hari</li>
+                    <li>Layar Cembung IMAX</li>
+                    <li>Audio Dolby Atmos</li>
+                </ul>
+            </div>
+            <div class="price-card">
+                <h3>Premiere / VIP</h3>
+                <div class="price">Rp 120.000</div>
+                <ul>
+                    <li>Setiap Hari</li>
+                    <li>Kursi Leather Recliner</li>
+                    <li>Gratis Welcome Drink</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="booking" class="section-container bg-alt">
+        <h2 class="section-title">Formulir Pemesanan Tiket</h2>
+        <form class="booking-form">
+            <div class="form-group">
+                <label for="nama">Nama Lengkap</label>
+                <input type="text" id="nama" class="form-input" placeholder="Masukkan nama Anda" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="email">Alamat Email</label>
+                <input type="email" id="email" class="form-input" placeholder="contoh@email.com" required>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="movie-select">Pilih Film</label>
+                    <select id="movie-select" class="form-input" required>
+                        <option value="" disabled selected>-- Pilih Film --</option>
+                        <option value="avatar">Avatar: The Way of Water</option>
+                        <option value="oppenheimer">Oppenheimer</option>
+                        <option value="spiderman">Spider-Man: Across the Spider-Verse</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="jam">Jam Tayang</label>
+                    <select id="jam" class="form-input" required>
+                        <option value="" disabled selected>-- Pilih Jam --</option>
+                        <option value="12:30">12:30 WIB</option>
+                        <option value="16:15">16:15 WIB</option>
+                        <option value="20:00">20:00 WIB</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="jumlah">Jumlah Tiket</label>
+                <input type="number" id="jumlah" class="form-input" min="1" max="10" value="1" required>
+            </div>
+
+            <button type="submit" class="btn-submit">Konfirmasi Pemesanan</button>
+        </form>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; 2026 CineStar Cinema. Seluruh Hak Cipta Dilindungi.</p>
+            <p>Dibuat untuk Evaluasi 3 - Pemrograman Web</p>
+        </div>
+    </footer>
+
+</body>
+</html>
